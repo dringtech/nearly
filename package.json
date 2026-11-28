@@ -1,10 +1,16 @@
 {
   "name": "nearly",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "A package that creates human readable renderings of numbers",
-  "exports": "./dist/nearly.js",
+  "type": "module",
+  "exports": {
+    "import": "./dist/nearly.js",
+    "require": "./dist/nearly.cjs"
+  },
   "scripts": {
-    "build": "esbuild src/lib.ts --global-name=nearly --outfile=dist/nearly.js --bundle --sourcemap --target=chrome58,firefox57,safari11,edge16",
+    "build": "npm run build:module && npm run build:common",
+    "build:module": "esbuild src/lib.ts --global-name=nearly --outfile=dist/nearly.js --bundle --format=esm --platform=neutral --sourcemap --target=es2020 --packages=external",
+    "build:common": "esbuild src/lib.ts --global-name=nearly --outfile=dist/nearly.cjs --bundle --sourcemap --target=chrome58,firefox57,safari11,edge16",
     "test": "deno test"
   },
   "author": "Giles Dring <giles@dringtech.com>",
