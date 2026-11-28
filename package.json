@@ -2,7 +2,7 @@
   "name": "nearly",
   "version": "0.3.1",
   "description": "A package that creates human readable renderings of numbers",
-  "main": "index.js",
+  "exports": "./dist/nearly.js",
   "scripts": {
     "build": "esbuild src/lib.ts --global-name=nearly --outfile=dist/nearly.js --bundle --sourcemap --target=chrome58,firefox57,safari11,edge16",
     "test": "deno test"
